@@ -52,7 +52,7 @@ export const sendSystemNotification = (title, body) => {
   }
 };
 
-export const sendWhatsAppNotification = (order, targetPhoneNumber = '916369647192') => {
+export const sendWhatsAppNotification = (order, targetPhoneNumber = '6369647192') => {
   if (!order) return;
   const cleanPhone = targetPhoneNumber.replace(/[^\d]/g, '');
 

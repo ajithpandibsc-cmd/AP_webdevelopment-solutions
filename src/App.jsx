@@ -1,19 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { ThreeBackground } from './components/ThreeBackground';
-import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { ShowcaseSlider } from './components/ShowcaseSlider';
-import { TechStack } from './components/TechStack';
-import { Services } from './components/Services';
-import { Portfolio } from './components/Portfolio';
-import { ContactSection } from './components/ContactSection';
-import { Footer } from './components/Footer';
-import { OrderModal } from './components/OrderModal';
-import { OrderReceiptModal } from './components/OrderReceiptModal';
-import { OrderTrackerModal } from './components/OrderTrackerModal';
-import { AdminPortal } from './components/AdminPortal';
-import { MSSQLStudioModal } from './components/MSSQLStudioModal';
-import { CustomerPortalModal } from './components/CustomerPortalModal';
+import { ThreeBackground } from './components/ThreeBackground.jsx';
+import { Navbar } from './components/Navbar.jsx';
+import { Hero } from './components/Hero.jsx';
+import { ShowcaseSlider } from './components/ShowcaseSlider.jsx';
+import { TechStack } from './components/TechStack.jsx';
+import { Services } from './components/Services.jsx';
+import { Portfolio } from './components/Portfolio.jsx';
+import { ContactSection } from './components/ContactSection.jsx';
+import { Footer } from './components/Footer.jsx';
+import { OrderModal } from './components/OrderModal.jsx';
+import { OrderReceiptModal } from './components/OrderReceiptModal.jsx';
+import { OrderTrackerModal } from './components/OrderTrackerModal.jsx';
+import { AdminPortal } from './components/AdminPortal.jsx';
+import { MSSQLStudioModal } from './components/MSSQLStudioModal.jsx';
+import { CustomerPortalModal } from './components/CustomerPortalModal.jsx';
 
 export default function App() {
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
