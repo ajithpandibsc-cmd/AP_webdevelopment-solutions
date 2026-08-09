@@ -34,10 +34,15 @@ export default function App() {
   // Fetch stats on initial mount
   useEffect(() => {
     fetch('/api/stats')
-      .then(res => {
+      .then(async res => {
         const contentType = res.headers.get('content-type') || '';
-        if (res.ok && contentType.includes('application/json')) {
-          return res.json();
+        try {
+          const text = await res.text();
+          if (res.ok && text && contentType.includes('application/json')) {
+            return JSON.parse(text);
+          }
+        } catch (e) {
+          console.warn('Stats fetch non-JSON body note:', e);
         }
         return null;
       })

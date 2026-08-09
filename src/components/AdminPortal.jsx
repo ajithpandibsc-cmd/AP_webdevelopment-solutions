@@ -22,8 +22,16 @@ export const AdminPortal = ({ isOpen, onClose, onOpenMSSQLStudio }) => {
     try {
       const res = await fetch('/api/orders');
       const contentType = res.headers.get('content-type') || '';
-      if (res.ok && contentType.includes('application/json')) {
-        const data = await res.json();
+      let data = null;
+      try {
+        const text = await res.text();
+        if (text && contentType.includes('application/json')) {
+          data = JSON.parse(text);
+        }
+      } catch (jsonErr) {
+        console.warn('Admin orders fetch non-JSON response:', jsonErr);
+      }
+      if (res.ok && data) {
         serverOrders = data.orders || [];
       }
     } catch (err) {
@@ -65,8 +73,18 @@ export const AdminPortal = ({ isOpen, onClose, onOpenMSSQLStudio }) => {
         })
       });
 
-      const data = await res.json();
-      if (res.ok) {
+      const contentType = res.headers.get('content-type') || '';
+      let data = null;
+      try {
+        const text = await res.text();
+        if (text && contentType.includes('application/json')) {
+          data = JSON.parse(text);
+        }
+      } catch (e) {
+        console.warn('Order edit patch non-JSON response:', e);
+      }
+
+      if (res.ok && data && data.order) {
         setOrders(orders.map(o => o.id === orderId ? data.order : o));
         setEditingOrderId(null);
       }

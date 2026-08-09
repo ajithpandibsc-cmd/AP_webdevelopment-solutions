@@ -37,6 +37,12 @@ export const ContactSection = () => {
         body: JSON.stringify({ name, email, subject, message })
       });
 
+      try {
+        await res.text();
+      } catch (e) {
+        console.warn('Contact response body read note:', e);
+      }
+
       if (res.ok) {
         setSuccess(true);
         setName('');

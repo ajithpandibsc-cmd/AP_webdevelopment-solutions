@@ -48,13 +48,19 @@ export const OrderTrackerModal = ({
     try {
       const res = await fetch(`/api/orders/${encodeURIComponent(term)}`);
       const contentType = res.headers.get('content-type') || '';
-      if (res.ok && contentType.includes('application/json')) {
-        const data = await res.json();
-        if (data && data.order) {
-          setOrder(data.order);
-          setLoading(false);
-          return;
+      let data = null;
+      try {
+        const text = await res.text();
+        if (text && contentType.includes('application/json')) {
+          data = JSON.parse(text);
         }
+      } catch (e) {
+        console.warn('Order lookup non-JSON response:', e);
+      }
+      if (res.ok && data && data.order) {
+        setOrder(data.order);
+        setLoading(false);
+        return;
       }
     } catch (err) {
       console.warn('Server API lookup note:', err);

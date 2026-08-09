@@ -124,13 +124,21 @@ export const OrderModal = ({
         });
 
         const contentType = res.headers.get('content-type') || '';
-        if (res.ok && contentType.includes('application/json')) {
-          const data = await res.json();
-          if (data && data.order) {
-            finalOrder = data.order;
+        let data = null;
+
+        try {
+          const responseText = await res.text();
+          if (responseText && contentType.includes('application/json')) {
+            data = JSON.parse(responseText);
           }
+        } catch (jsonErr) {
+          console.warn('Server endpoint non-JSON response body:', jsonErr);
+        }
+
+        if (res.ok && data && data.order) {
+          finalOrder = data.order;
         } else {
-          console.warn('Server endpoint non-JSON response status:', res.status);
+          console.warn('Server endpoint non-JSON response or status:', res.status);
         }
       } catch (apiErr) {
         console.warn('Server API endpoint note:', apiErr);
