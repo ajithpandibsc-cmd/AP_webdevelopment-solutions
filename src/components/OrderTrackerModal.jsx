@@ -23,25 +23,45 @@ export const OrderTrackerModal = ({
   if (!isOpen) return null;
 
   const fetchOrder = async (idOrEmail) => {
-    if (!idOrEmail.trim()) return;
+    const term = idOrEmail.trim().toLowerCase();
+    if (!term) return;
     setLoading(true);
     setErrorMsg('');
     setOrder(null);
 
+    // 1. Try Local Storage first
     try {
-      const res = await fetch(`/api/orders/${encodeURIComponent(idOrEmail.trim())}`);
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.error || 'Order not found.');
+      const localOrders = JSON.parse(localStorage.getItem('ap_orders') || '[]');
+      const foundLocal = localOrders.find(
+        o => o.id.toLowerCase() === term || (o.clientEmail && o.clientEmail.toLowerCase() === term)
+      );
+      if (foundLocal) {
+        setOrder(foundLocal);
+        setLoading(false);
+        return;
       }
-
-      setOrder(data.order);
-    } catch (err) {
-      setErrorMsg(err.message || 'Could not find order. Please verify Order ID or Email.');
-    } finally {
-      setLoading(false);
+    } catch (e) {
+      console.warn('LocalStorage search note:', e);
     }
+
+    // 2. Try Server API
+    try {
+      const res = await fetch(`/api/orders/${encodeURIComponent(term)}`);
+      const contentType = res.headers.get('content-type') || '';
+      if (res.ok && contentType.includes('application/json')) {
+        const data = await res.json();
+        if (data && data.order) {
+          setOrder(data.order);
+          setLoading(false);
+          return;
+        }
+      }
+    } catch (err) {
+      console.warn('Server API lookup note:', err);
+    }
+
+    setErrorMsg('Could not find order. Please verify your Order ID or Email address.');
+    setLoading(false);
   };
 
   const handleSearchSubmit = (e) => {

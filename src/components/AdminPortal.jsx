@@ -18,15 +18,32 @@ export const AdminPortal = ({ isOpen, onClose, onOpenMSSQLStudio }) => {
 
   const loadOrders = async () => {
     setLoading(true);
+    let serverOrders = [];
     try {
       const res = await fetch('/api/orders');
-      const data = await res.json();
-      setOrders(data.orders || []);
+      const contentType = res.headers.get('content-type') || '';
+      if (res.ok && contentType.includes('application/json')) {
+        const data = await res.json();
+        serverOrders = data.orders || [];
+      }
     } catch (err) {
-      console.error('Error loading admin orders:', err);
-    } finally {
-      setLoading(false);
+      console.error('Error loading admin server orders:', err);
     }
+
+    let localOrders = [];
+    try {
+      localOrders = JSON.parse(localStorage.getItem('ap_orders') || '[]');
+    } catch (e) {
+      console.warn('LocalStorage admin orders note:', e);
+    }
+
+    // Combine and deduplicate by ID
+    const mergedMap = new Map();
+    localOrders.forEach(o => mergedMap.set(o.id.toUpperCase(), o));
+    serverOrders.forEach(o => mergedMap.set(o.id.toUpperCase(), o));
+
+    setOrders(Array.from(mergedMap.values()));
+    setLoading(false);
   };
 
   if (!isOpen) return null;

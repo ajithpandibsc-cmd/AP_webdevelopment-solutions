@@ -34,13 +34,19 @@ export default function App() {
   // Fetch stats on initial mount
   useEffect(() => {
     fetch('/api/stats')
-      .then(res => res.json())
+      .then(res => {
+        const contentType = res.headers.get('content-type') || '';
+        if (res.ok && contentType.includes('application/json')) {
+          return res.json();
+        }
+        return null;
+      })
       .then(data => {
         if (data && typeof data.activeOrders === 'number') {
           setActiveOrdersCount(data.activeOrders);
         }
       })
-      .catch(err => console.error('Error loading stats:', err));
+      .catch(err => console.warn('Note loading stats:', err));
   }, []);
 
   const handleOpenOrderModal = (pkg) => {

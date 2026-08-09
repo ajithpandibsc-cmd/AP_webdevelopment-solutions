@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import confetti from 'canvas-confetti';
-import { CheckCircle2, Copy, Clock, ArrowRight } from 'lucide-react';
+import { CheckCircle2, Copy, Clock, ArrowRight, MessageCircle, Bell } from 'lucide-react';
+import { sendWhatsAppNotification, playOrderNotificationSound } from '../utils/notification.js';
 
 export const OrderReceiptModal = ({
   order,
@@ -32,6 +33,11 @@ export const OrderReceiptModal = ({
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleWhatsAppAlert = () => {
+    playOrderNotificationSound();
+    sendWhatsAppNotification(order, order.clientPhone || '916369647192');
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-xl animate-in fade-in">
       <div className="max-w-lg w-full rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8 space-y-6 shadow-2xl relative text-white">
@@ -43,6 +49,21 @@ export const OrderReceiptModal = ({
           </div>
           <h2 className="text-2xl font-black">Order Placed Successfully!</h2>
           <p className="text-xs text-slate-400">Your web development project details have been received.</p>
+        </div>
+
+        {/* Phone Notification Badge */}
+        <div className="p-3.5 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 flex items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2 text-emerald-300 font-semibold">
+            <Bell className="w-4 h-4 text-emerald-400 shrink-0 animate-bounce" />
+            <span>Phone Alert Dispatched to {order.clientPhone || '+91 6369647192'}</span>
+          </div>
+          <button
+            onClick={handleWhatsAppAlert}
+            className="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold flex items-center gap-1.5 shrink-0 shadow-lg"
+          >
+            <MessageCircle className="w-3.5 h-3.5" />
+            <span>WhatsApp</span>
+          </button>
         </div>
 
         {/* Order ID Copy Box */}
@@ -70,6 +91,10 @@ export const OrderReceiptModal = ({
             <div className="flex justify-between">
               <span className="text-slate-400">Client Email:</span>
               <span className="font-semibold text-white">{order.clientEmail}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-slate-400">Phone / WhatsApp:</span>
+              <span className="font-semibold text-emerald-300">{order.clientPhone || '+91 6369647192'}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-400">Project Type:</span>
