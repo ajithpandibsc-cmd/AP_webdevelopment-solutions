@@ -1,0 +1,124 @@
+import React, { useState, useEffect } from 'react';
+import { ThreeBackground } from './components/ThreeBackground';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { TechStack } from './components/TechStack';
+import { Services } from './components/Services';
+import { Portfolio } from './components/Portfolio';
+import { ContactSection } from './components/ContactSection';
+import { Footer } from './components/Footer';
+import { OrderModal } from './components/OrderModal';
+import { OrderReceiptModal } from './components/OrderReceiptModal';
+import { OrderTrackerModal } from './components/OrderTrackerModal';
+import { AdminPortal } from './components/AdminPortal';
+import { MSSQLStudioModal } from './components/MSSQLStudioModal';
+
+export default function App() {
+  const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
+  const [isTrackerModalOpen, setIsTrackerModalOpen] = useState(false);
+  const [isAdminPortalOpen, setIsAdminPortalOpen] = useState(false);
+  const [isMSSQLStudioOpen, setIsMSSQLStudioOpen] = useState(false);
+  const [selectedPackage, setSelectedPackage] = useState(null);
+
+  const [lastPlacedOrder, setLastPlacedOrder] = useState(null);
+  const [trackerOrderId, setTrackerOrderId] = useState('');
+  const [performanceMode, setPerformanceMode] = useState(false);
+  const [activeOrdersCount, setActiveOrdersCount] = useState(0);
+
+  // Fetch stats on initial mount
+  useEffect(() => {
+    fetch('/api/stats')
+      .then(res => res.json())
+      .then(data => {
+        if (data && typeof data.activeOrders === 'number') {
+          setActiveOrdersCount(data.activeOrders);
+        }
+      })
+      .catch(err => console.error('Error loading stats:', err));
+  }, []);
+
+  const handleOpenOrderModal = (pkg) => {
+    setSelectedPackage(pkg || null);
+    setIsOrderModalOpen(true);
+  };
+
+  const handleOrderSuccess = (order) => {
+    setLastPlacedOrder(order);
+    setActiveOrdersCount(prev => prev + 1);
+  };
+
+  const handleOpenTracker = (orderId) => {
+    setTrackerOrderId(orderId || '');
+    setIsTrackerModalOpen(true);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#090b15] text-slate-100 font-sans selection:bg-cyan-500 selection:text-slate-950 relative overflow-x-hidden">
+      
+      {/* 3D WebGL Background Engine */}
+      <ThreeBackground performanceMode={performanceMode} />
+
+      {/* Main Page Content Overlay */}
+      <div className="relative z-10 flex flex-col min-h-screen">
+        
+        {/* Navigation Bar */}
+        <Navbar
+          onOpenOrderModal={() => handleOpenOrderModal()}
+          onOpenTrackerModal={() => handleOpenTracker()}
+          onOpenAdminPortal={() => setIsAdminPortalOpen(true)}
+          onOpenMSSQLStudio={() => setIsMSSQLStudioOpen(true)}
+          performanceMode={performanceMode}
+          onTogglePerformanceMode={() => setPerformanceMode(!performanceMode)}
+          activeOrdersCount={activeOrdersCount}
+        />
+
+        {/* Page Sections */}
+        <main className="flex-1 space-y-8">
+          <Hero onOpenOrderModal={() => handleOpenOrderModal()} />
+          <TechStack />
+          <Services onSelectPackage={(pkg) => handleOpenOrderModal(pkg)} />
+          <Portfolio />
+          <ContactSection />
+        </main>
+
+        {/* Footer */}
+        <Footer />
+      </div>
+
+      {/* Interactive Modals */}
+      <OrderModal
+        isOpen={isOrderModalOpen}
+        onClose={() => setIsOrderModalOpen(false)}
+        selectedPackage={selectedPackage}
+        onOrderSuccess={handleOrderSuccess}
+      />
+
+      <OrderReceiptModal
+        order={lastPlacedOrder}
+        onClose={() => setLastPlacedOrder(null)}
+        onTrackOrder={(id) => handleOpenTracker(id)}
+      />
+
+      <OrderTrackerModal
+        isOpen={isTrackerModalOpen}
+        onClose={() => setIsTrackerModalOpen(false)}
+        initialOrderId={trackerOrderId}
+      />
+
+      <AdminPortal
+        isOpen={isAdminPortalOpen}
+        onClose={() => setIsAdminPortalOpen(false)}
+        onOpenMSSQLStudio={() => {
+          setIsAdminPortalOpen(false);
+          setIsMSSQLStudioOpen(true);
+        }}
+      />
+
+      <MSSQLStudioModal
+        isOpen={isMSSQLStudioOpen}
+        onClose={() => setIsMSSQLStudioOpen(false)}
+      />
+
+    </div>
+  );
+}
