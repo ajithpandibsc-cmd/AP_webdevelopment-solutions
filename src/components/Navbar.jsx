@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, ShieldCheck, Search, PlusCircle, Menu, X, Zap, Terminal } from 'lucide-react';
+import { Sparkles, ShieldCheck, Search, PlusCircle, Menu, X, Zap, Terminal, User, CheckCircle2 } from 'lucide-react';
 import { APLogo } from './APLogo.jsx';
 
 export const Navbar = ({
@@ -7,6 +7,8 @@ export const Navbar = ({
   onOpenTrackerModal,
   onOpenAdminPortal,
   onOpenMSSQLStudio,
+  onOpenCustomerPortal,
+  currentUser,
   performanceMode,
   onTogglePerformanceMode,
   activeOrdersCount
@@ -15,7 +17,7 @@ export const Navbar = ({
 
   return (
     <header className="sticky top-0 z-50 w-full px-4 lg:px-8 py-3 transition-all duration-300">
-      <div className="max-w-7xl mx-auto rounded-2xl bg-slate-900/70 backdrop-blur-xl border border-slate-800/80 shadow-2xl shadow-purple-950/20 px-4 sm:px-6 py-3 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto rounded-2xl bg-indigo-950/70 backdrop-blur-xl border border-indigo-500/30 shadow-2xl shadow-indigo-950/40 px-4 sm:px-6 py-3 flex items-center justify-between">
         
         {/* Brand Logo */}
         <a href="#" className="flex items-center gap-3 group">
@@ -23,20 +25,32 @@ export const Navbar = ({
         </a>
 
         {/* Desktop Links */}
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-          <a href="#stack" className="hover:text-cyan-400 transition-colors">Tech Stack</a>
-          <a href="#services" className="hover:text-cyan-400 transition-colors">Services & Pricing</a>
-          <a href="#portfolio" className="hover:text-cyan-400 transition-colors">Portfolio</a>
-          <a href="#faq" className="hover:text-cyan-400 transition-colors">FAQ</a>
+        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-200">
+          <a href="#slideshow" className="hover:text-cyan-300 transition-colors">3D Slideshow</a>
+          <a href="#stack" className="hover:text-cyan-300 transition-colors">Tech Stack</a>
+          <a href="#services" className="hover:text-cyan-300 transition-colors">Services & Pricing</a>
+          <a href="#portfolio" className="hover:text-cyan-300 transition-colors">Portfolio</a>
+          <a href="#faq" className="hover:text-cyan-300 transition-colors">FAQ</a>
         </nav>
 
         {/* Action Buttons */}
-        <div className="hidden sm:flex items-center gap-3">
+        <div className="hidden sm:flex items-center gap-2.5">
+          {/* Customer Auth Portal */}
+          <button
+            onClick={onOpenCustomerPortal}
+            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-900/80 to-slate-900 hover:from-indigo-800 text-xs font-bold text-cyan-300 border border-indigo-500/40 transition-all shadow-md"
+          >
+            <div className="w-5 h-5 rounded-lg bg-cyan-500 text-slate-950 font-extrabold flex items-center justify-center text-[10px]">
+              {currentUser?.displayName ? currentUser.displayName[0].toUpperCase() : <User className="w-3 h-3" />}
+            </div>
+            <span className="hidden lg:inline">{currentUser ? currentUser.displayName.split(' ')[0] : 'Client Login'}</span>
+          </button>
+
           {/* 3D Performance Mode Switcher */}
           <button
             onClick={onTogglePerformanceMode}
             title={performanceMode ? "Switch to 3D Ultra Quality" : "Switch to High-Performance Mode"}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-xs text-slate-300 border border-slate-700/60 transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-950/80 hover:bg-indigo-900 text-xs text-slate-200 border border-indigo-500/30 transition-all"
           >
             <Zap className={`w-3.5 h-3.5 ${performanceMode ? 'text-amber-400' : 'text-cyan-400'}`} />
             <span>{performanceMode ? '3D Fast' : '3D Ultra'}</span>
@@ -45,7 +59,7 @@ export const Navbar = ({
           {/* Track Order Button */}
           <button
             onClick={onOpenTrackerModal}
-            className="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700/80 text-xs font-semibold text-slate-200 border border-slate-700/80 transition-all hover:border-slate-600"
+            className="relative flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-950/90 hover:bg-indigo-900 text-xs font-semibold text-slate-200 border border-indigo-500/30 transition-all"
           >
             <Search className="w-3.5 h-3.5 text-cyan-400" />
             <span>Track Order</span>
@@ -68,7 +82,7 @@ export const Navbar = ({
           <button
             onClick={onOpenAdminPortal}
             title="Freelancer Dashboard"
-            className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white border border-slate-700/60 transition-colors"
+            className="p-2 rounded-xl bg-indigo-950/80 hover:bg-indigo-900 text-slate-300 hover:text-white border border-indigo-500/30 transition-colors"
           >
             <ShieldCheck className="w-4 h-4 text-purple-400" />
           </button>
@@ -89,14 +103,20 @@ export const Navbar = ({
         {/* Mobile Menu Toggle Button */}
         <div className="flex sm:hidden items-center gap-2">
           <button
+            onClick={onOpenCustomerPortal}
+            className="px-2.5 py-1.5 rounded-lg bg-indigo-900 text-xs font-bold text-cyan-300 border border-indigo-500/40"
+          >
+            Login
+          </button>
+          <button
             onClick={onOpenOrderModal}
-            className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-xs font-bold text-white shadow-md"
+            className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-xs font-bold text-slate-950 shadow-md"
           >
             Order
           </button>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white border border-slate-700"
+            className="p-2 rounded-xl bg-indigo-950 text-slate-300 hover:text-white border border-indigo-500/30"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -105,34 +125,35 @@ export const Navbar = ({
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="sm:hidden mt-2 p-4 rounded-2xl bg-slate-900/95 backdrop-blur-2xl border border-slate-800 flex flex-col gap-3 shadow-2xl animate-in fade-in slide-in-from-top-2">
-          <nav className="flex flex-col gap-2.5 text-sm font-medium text-slate-300 border-b border-slate-800 pb-3">
-            <a href="#stack" onClick={() => setMobileMenuOpen(false)} className="px-3 py-1.5 rounded-lg hover:bg-slate-800">Tech Stack</a>
-            <a href="#services" onClick={() => setMobileMenuOpen(false)} className="px-3 py-1.5 rounded-lg hover:bg-slate-800">Services & Pricing</a>
-            <a href="#portfolio" onClick={() => setMobileMenuOpen(false)} className="px-3 py-1.5 rounded-lg hover:bg-slate-800">Portfolio</a>
-            <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="px-3 py-1.5 rounded-lg hover:bg-slate-800">FAQ</a>
+        <div className="sm:hidden mt-2 p-4 rounded-2xl bg-indigo-950/95 backdrop-blur-2xl border border-indigo-500/30 flex flex-col gap-3 shadow-2xl animate-in fade-in slide-in-from-top-2 text-white">
+          <nav className="flex flex-col gap-2.5 text-sm font-medium text-slate-200 border-b border-indigo-500/20 pb-3">
+            <a href="#slideshow" onClick={() => setMobileMenuOpen(false)} className="px-3 py-1.5 rounded-lg hover:bg-indigo-900/50">3D Slideshow</a>
+            <a href="#stack" onClick={() => setMobileMenuOpen(false)} className="px-3 py-1.5 rounded-lg hover:bg-indigo-900/50">Tech Stack</a>
+            <a href="#services" onClick={() => setMobileMenuOpen(false)} className="px-3 py-1.5 rounded-lg hover:bg-indigo-900/50">Services & Pricing</a>
+            <a href="#portfolio" onClick={() => setMobileMenuOpen(false)} className="px-3 py-1.5 rounded-lg hover:bg-indigo-900/50">Portfolio</a>
+            <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="px-3 py-1.5 rounded-lg hover:bg-indigo-900/50">FAQ</a>
           </nav>
 
           <div className="grid grid-cols-2 gap-2 pt-1">
             <button
+              onClick={() => { setMobileMenuOpen(false); onOpenCustomerPortal(); }}
+              className="flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-indigo-900 text-xs text-cyan-300 border border-indigo-500/40 font-bold"
+            >
+              <User className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Customer Portal</span>
+            </button>
+            <button
               onClick={() => { setMobileMenuOpen(false); onOpenTrackerModal(); }}
-              className="flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-800 text-xs text-slate-200 border border-slate-700"
+              className="flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-indigo-900/80 text-xs text-slate-200 border border-indigo-500/30"
             >
               <Search className="w-3.5 h-3.5 text-cyan-400" />
               <span>Track Order</span>
-            </button>
-            <button
-              onClick={() => { setMobileMenuOpen(false); onOpenAdminPortal(); }}
-              className="flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-800 text-xs text-purple-300 border border-slate-700"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-purple-400" />
-              <span>Admin Portal</span>
             </button>
           </div>
 
           <button
             onClick={() => { setMobileMenuOpen(false); onOpenOrderModal(); }}
-            className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-fuchsia-600 font-bold text-xs text-white shadow-lg flex items-center justify-center gap-2"
+            className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-600 to-fuchsia-600 font-bold text-xs text-slate-950 shadow-lg flex items-center justify-center gap-2"
           >
             <PlusCircle className="w-4 h-4" />
             <span>Place New Project Order</span>

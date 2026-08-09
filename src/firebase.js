@@ -1,8 +1,11 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
-import firebaseAppletConfig from '../firebase-applet-config.json';
 
-// Use provisioned firebase applet config if available, or fallback to user provided project freelancing-54747
+// Safely load local applet config if present (untracked in git for secret protection)
+const appletConfigs = import.meta.glob('../firebase-applet-config.json', { eager: true });
+const firebaseAppletConfig = appletConfigs['../firebase-applet-config.json']?.default || {};
+
+// Use provisioned firebase applet config if available, or fallback to environment variables
 const firebaseConfig = {
   apiKey: firebaseAppletConfig?.apiKey || import.meta.env.VITE_FIREBASE_API_KEY || "YOUR_API_KEY",
   authDomain: firebaseAppletConfig?.authDomain || "freelancing-54747.firebaseapp.com",

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ThreeBackground } from './components/ThreeBackground';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { ShowcaseSlider } from './components/ShowcaseSlider';
 import { TechStack } from './components/TechStack';
 import { Services } from './components/Services';
 import { Portfolio } from './components/Portfolio';
@@ -12,13 +13,18 @@ import { OrderReceiptModal } from './components/OrderReceiptModal';
 import { OrderTrackerModal } from './components/OrderTrackerModal';
 import { AdminPortal } from './components/AdminPortal';
 import { MSSQLStudioModal } from './components/MSSQLStudioModal';
+import { CustomerPortalModal } from './components/CustomerPortalModal';
 
 export default function App() {
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
   const [isTrackerModalOpen, setIsTrackerModalOpen] = useState(false);
   const [isAdminPortalOpen, setIsAdminPortalOpen] = useState(false);
   const [isMSSQLStudioOpen, setIsMSSQLStudioOpen] = useState(false);
+  const [isCustomerPortalOpen, setIsCustomerPortalOpen] = useState(false);
+
   const [selectedPackage, setSelectedPackage] = useState(null);
+  const [currentUser, setCurrentUser] = useState(null);
+  const [activeTheme, setActiveTheme] = useState('cyan');
 
   const [lastPlacedOrder, setLastPlacedOrder] = useState(null);
   const [trackerOrderId, setTrackerOrderId] = useState('');
@@ -53,7 +59,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090b15] text-slate-100 font-sans selection:bg-cyan-500 selection:text-slate-950 relative overflow-x-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-slate-100 font-sans selection:bg-cyan-500 selection:text-slate-950 relative overflow-x-hidden">
       
       {/* 3D WebGL Background Engine */}
       <ThreeBackground performanceMode={performanceMode} />
@@ -67,14 +73,22 @@ export default function App() {
           onOpenTrackerModal={() => handleOpenTracker()}
           onOpenAdminPortal={() => setIsAdminPortalOpen(true)}
           onOpenMSSQLStudio={() => setIsMSSQLStudioOpen(true)}
+          onOpenCustomerPortal={() => setIsCustomerPortalOpen(true)}
+          currentUser={currentUser}
           performanceMode={performanceMode}
           onTogglePerformanceMode={() => setPerformanceMode(!performanceMode)}
           activeOrdersCount={activeOrdersCount}
         />
 
         {/* Page Sections */}
-        <main className="flex-1 space-y-8">
+        <main className="flex-1 space-y-12">
           <Hero onOpenOrderModal={() => handleOpenOrderModal()} />
+
+          {/* Interactive Multi-Slide Carousel Showcase */}
+          <div id="slideshow">
+            <ShowcaseSlider />
+          </div>
+
           <TechStack />
           <Services onSelectPackage={(pkg) => handleOpenOrderModal(pkg)} />
           <Portfolio />
@@ -86,6 +100,15 @@ export default function App() {
       </div>
 
       {/* Interactive Modals */}
+      <CustomerPortalModal
+        isOpen={isCustomerPortalOpen}
+        onClose={() => setIsCustomerPortalOpen(false)}
+        currentUser={currentUser}
+        setCurrentUser={setCurrentUser}
+        activeTheme={activeTheme}
+        onSelectTheme={(theme) => setActiveTheme(theme)}
+      />
+
       <OrderModal
         isOpen={isOrderModalOpen}
         onClose={() => setIsOrderModalOpen(false)}
