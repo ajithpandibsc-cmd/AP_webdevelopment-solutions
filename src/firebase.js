@@ -2,8 +2,8 @@ import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
 
 // Safely load local applet config if present (untracked in git for secret protection)
-const appletConfigs = import.meta.glob('../firebase-applet-config.json', { eager: true });
-const firebaseAppletConfig = appletConfigs['../firebase-applet-config.json']?.default || {};
+const appletConfigs = import.meta.glob('/firebase-applet-config.json', { eager: true });
+const firebaseAppletConfig = appletConfigs['/firebase-applet-config.json']?.default || {};
 
 // Use provisioned firebase applet config if available, or fallback to environment variables
 const firebaseConfig = {

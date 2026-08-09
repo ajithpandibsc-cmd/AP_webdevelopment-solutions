@@ -10,7 +10,7 @@ export default defineConfig(() => {
       alias: {
         '@': path.resolve(process.cwd(), '.'),
       },
-      extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
+      extensions: ['.jsx', '.js', '.tsx', '.ts', '.json'],
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
