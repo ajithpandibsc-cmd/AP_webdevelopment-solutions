@@ -126,19 +126,19 @@ export const OrderModal = ({
         const contentType = res.headers.get('content-type') || '';
         let data = null;
 
-        try {
-          const responseText = await res.text();
-          if (responseText && contentType.includes('application/json')) {
-            data = JSON.parse(responseText);
+        if (res.ok && contentType.includes('application/json')) {
+          try {
+            const responseText = await res.text();
+            if (responseText) {
+              data = JSON.parse(responseText);
+            }
+          } catch (jsonErr) {
+            console.warn('Server endpoint non-JSON response body:', jsonErr);
           }
-        } catch (jsonErr) {
-          console.warn('Server endpoint non-JSON response body:', jsonErr);
         }
 
-        if (res.ok && data && data.order) {
+        if (data && data.order) {
           finalOrder = data.order;
-        } else {
-          console.warn('Server endpoint non-JSON response or status:', res.status);
         }
       } catch (apiErr) {
         console.warn('Server API endpoint note:', apiErr);
