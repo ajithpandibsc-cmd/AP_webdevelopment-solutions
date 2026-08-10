@@ -7,15 +7,8 @@ import {
   LogOut,
   ShieldCheck,
   CheckCircle2,
-  Clock,
-  Sparkles,
-  Heart,
-  Palette,
   Package,
-  Key,
-  Database,
-  ArrowRight,
-  UserCheck,
+  Palette,
   Zap,
   AlertCircle
 } from 'lucide-react';
@@ -45,7 +38,7 @@ export const CustomerPortalModal = ({
   activeTheme,
   onSelectTheme
 }) => {
-  const [authMode, setAuthMode] = useState('login'); // 'login' | 'signup' | 'profile'
+  const [authMode, setAuthMode] = useState('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
@@ -55,16 +48,13 @@ export const CustomerPortalModal = ({
   const [successMessage, setSuccessMessage] = useState('');
 
   const [userOrders, setUserOrders] = useState([]);
-  const [favoriteProjects, setFavoriteProjects] = useState([]);
-  const [activeTab, setActiveTab] = useState('orders'); // 'orders' | 'favorites' | 'settings'
+  const [activeTab, setActiveTab] = useState('orders');
 
   const auth = getAuth(app);
 
-  // Monitor Auth state changes
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       if (firebaseUser) {
-        // Fetch or create profile doc in Firestore
         try {
           const userDocRef = doc(db, 'users', firebaseUser.uid);
           const docSnap = await getDoc(userDocRef);
@@ -146,7 +136,6 @@ export const CustomerPortalModal = ({
           createdAt: new Date().toISOString()
         };
 
-        // Save profile to Firestore
         await setDoc(doc(db, 'users', user.uid), profileData);
         setCurrentUser(profileData);
         setSuccessMessage('Account created and saved to Firebase Firestore!');
@@ -155,7 +144,7 @@ export const CustomerPortalModal = ({
         if (!email || !password) {
           throw new Error('Email and password required.');
         }
-        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        await signInWithEmailAndPassword(auth, email, password);
         setSuccessMessage('Logged in successfully!');
         setAuthMode('profile');
       }
@@ -179,7 +168,6 @@ export const CustomerPortalModal = ({
     };
 
     try {
-      // Save guest record to Firestore
       await setDoc(doc(db, 'users', guestUser.uid), {
         ...guestUser,
         savedAt: new Date().toISOString()

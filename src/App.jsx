@@ -13,7 +13,7 @@ import { OrderReceiptModal } from './components/OrderReceiptModal.jsx';
 import { OrderTrackerModal } from './components/OrderTrackerModal.jsx';
 import { AdminPortal } from './components/AdminPortal.jsx';
 import { MSSQLStudioModal } from './components/MSSQLStudioModal.jsx';
-import { CustomerPortalModal } from './components/CustomerPortalModal.jsx';
+import { CustomerPortalModal } from '@/components/CustomerPortalModal.jsx';
 
 export default function App() {
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
